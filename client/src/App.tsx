@@ -189,7 +189,6 @@ export function App() {
     (user as UserProfile & { avatar?: string; picture?: string; avatarUrl?: string }).avatar ||
     (user as UserProfile & { avatar?: string; picture?: string; avatarUrl?: string }).picture ||
     (user as UserProfile & { avatar?: string; picture?: string; avatarUrl?: string }).avatarUrl;
-  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#fafafa] text-zinc-900">
