@@ -72,7 +72,7 @@ export function App() {
   const [composeOpen, setComposeOpen] = useState(false);
   const [senderModalOpen, setSenderModalOpen] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
-
+  const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
   useEffect(() => {
     document.title = 'Outbox Pulse — Built by Krishna Karma';
   }, []);
@@ -164,9 +164,8 @@ export function App() {
             <p className="mt-1 text-xs leading-relaxed text-zinc-500">
               Schedule rate-limited outbound batches, monitor BullMQ execution, and receive real-time Slack delivery alerts.
             </p>
-            <a
-              href="/api/auth/google"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-800"
+            <a href={`${apiBase}/api/auth/google`}
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-md bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-800"
             >
               Continue with Google
             </a>
