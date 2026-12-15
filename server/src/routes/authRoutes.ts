@@ -17,6 +17,7 @@ import {
 } from '../services/oauthService.js';
 
 export const authRouter = Router();
+const isProd = env.clientUrl.startsWith('https://');
 
 authRouter.get('/google', (_req, res) => {
   res.redirect(buildGoogleAuthUrl());
@@ -36,8 +37,8 @@ authRouter.get('/google/callback', async (req, res) => {
 
     res.cookie('outbox_session', sessionJwt, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: false,
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -66,7 +67,11 @@ authRouter.get('/me', requireAuth, async (req: AuthenticatedRequest, res) => {
 });
 
 authRouter.post('/logout', (_req, res) => {
-  res.clearCookie('outbox_session');
+  res.clearCookie('outbox_session', {
+      httpOnly: true,
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd,
+  }); 
   res.json({ ok: true });
 });
 
