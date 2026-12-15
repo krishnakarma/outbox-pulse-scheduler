@@ -9,7 +9,10 @@ import {
   markDispatchFailed,
   markDispatchSent,
 } from '../db/queries.js';
-import { getTransporterForSender } from '../services/etherealPool.js';
+import {
+  evictTransporterForSender,
+  getTransporterForSender,
+} from '../services/etherealPool.js';
 import { indexDispatchDocument } from '../services/searchIndexer.js';
 import { notifySlackRateLimitHit } from '../services/slackNotifier.js';
 import { CADENCE_QUEUE_NAME, DispatchJobPayload } from './cadenceQueue.js';
@@ -77,6 +80,7 @@ export function startPulseWorker(): Worker<DispatchJobPayload> {
           await indexDispatchDocument(sentRow);
         }
       } catch (err) {
+        evictTransporterForSender(sender);
         const reason = (err as Error).message || 'SMTP transport error';
         if (job.attemptsMade + 1 >= (job.opts.attempts || 3)) {
           const failedRow = await markDispatchFailed(dispatch.id, reason);
