@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment variables (NEVER push secrets)
+.env
+server/.env
+*.env.local
+
+# Build outputs
+dist/
+server/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
