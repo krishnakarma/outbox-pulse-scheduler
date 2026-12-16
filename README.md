@@ -5,8 +5,8 @@ A full-stack email job scheduler and dashboard built with TypeScript, Express, P
 It schedules outbound email batches using delayed Redis jobs (without cron), enforces per-sender hourly rate limits, triggers Slack notifications when a rate limit is hit, and recovers pending jobs across server restarts.
 
 ## Links
-- **Live Link:** `https://outbox-pulse-scheduler.vercel.app/`
-- **Demo Video:** `https://drive.google.com/file/d/1gck7ND_wLdQ-Av70BjuYmTaedmx06L7D/view`
+- **Live Link:** `<https://outbox-pulse-scheduler.vercel.app/>`
+- **Demo Video:** `<https://drive.google.com/file/d/1gck7ND_wLdQ-Av70BjuYmTaedmx06L7D/view>`
 
 ---
 
